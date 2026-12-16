@@ -1,0 +1,88 @@
+{
+    "report_type": "PPE Compliance Assessment",
+    "site_name": "Chennai North",
+    "generated_at": "2026-11-30T19:28:30",
+    "total_workers": 3,
+    "compliant_workers": 0,
+    "non_compliant_workers": 2,
+    "workers_needing_review": 1,
+    "compliance_percentage": 0.0,
+    "rules": {
+        "mask": {
+            "name": "Safety Mask",
+            "required": true
+        },
+        "hardhat": {
+            "name": "Hardhat",
+            "required": true
+        },
+        "safety_vest": {
+            "name": "Safety Vest",
+            "required": true
+        }
+    },
+    "worker_results": [
+        {
+            "worker_id": 1,
+            "ppe_status": {
+                "mask": true,
+                "hardhat": null,
+                "safety_vest": true
+            },
+            "compliance_status": "Needs Review",
+            "risk_level": "Unverified",
+            "violations": [],
+            "needs_review": [
+                {
+                    "rule": "hardhat",
+                    "description": "Unable to verify Hardhat",
+                    "severity": "Review"
+                }
+            ]
+        },
+        {
+            "worker_id": 2,
+            "ppe_status": {
+                "mask": false,
+                "hardhat": true,
+                "safety_vest": true
+            },
+            "compliance_status": "Non-Compliant",
+            "risk_level": "High",
+            "violations": [
+                {
+                    "rule": "mask",
+                    "description": "Missing Safety Mask",
+                    "severity": "High"
+                }
+            ],
+            "needs_review": []
+        },
+        {
+            "worker_id": 3,
+            "ppe_status": {
+                "mask": false,
+                "hardhat": true,
+                "safety_vest": true
+            },
+            "compliance_status": "Non-Compliant",
+            "risk_level": "High",
+            "violations": [
+                {
+                    "rule": "mask",
+                    "description": "Missing Safety Mask",
+                    "severity": "High"
+                }
+            ],
+            "needs_review": []
+        }
+    ],
+    "assessment_note": "Prototype assessment based on supplied detection data. Results require human verification and do not constitute legal certification.",
+    "source": "Milestone 2 worker safety analysis",
+    "source_metadata": {
+        "image_name": "01261_jpg.rf.a2f9b65be201cebad78a1c25a855b0f2.jpg",
+        "site_name": "Chennai North",
+        "worker_count": 3,
+        "source_module": "Milestone 2 - Worker Safety Analysis"
+    }
+}

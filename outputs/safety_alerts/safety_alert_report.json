@@ -1,0 +1,112 @@
+{
+    "generated_at": "2026-12-14T20:29:53+05:30",
+    "total_alerts": 4,
+    "critical_alerts": 0,
+    "high_alerts": 0,
+    "medium_alerts": 4,
+    "total_reviews": 8,
+    "alerts": [
+        {
+            "alert_id": "ALERT-001",
+            "timestamp": "2026-12-14T20:29:53+05:30",
+            "worker_id": 2,
+            "violation": "Missing Mask",
+            "severity": "MEDIUM",
+            "message": "Worker detected without a required mask.",
+            "status": "OPEN"
+        },
+        {
+            "alert_id": "ALERT-002",
+            "timestamp": "2026-12-14T20:29:53+05:30",
+            "worker_id": 4,
+            "violation": "Missing Mask",
+            "severity": "MEDIUM",
+            "message": "Worker detected without a required mask.",
+            "status": "OPEN"
+        },
+        {
+            "alert_id": "ALERT-003",
+            "timestamp": "2026-12-14T20:29:53+05:30",
+            "worker_id": 5,
+            "violation": "Missing Mask",
+            "severity": "MEDIUM",
+            "message": "Worker detected without a required mask.",
+            "status": "OPEN"
+        },
+        {
+            "alert_id": "ALERT-004",
+            "timestamp": "2026-12-14T20:29:53+05:30",
+            "worker_id": 6,
+            "violation": "Missing Mask",
+            "severity": "MEDIUM",
+            "message": "Worker detected without a required mask.",
+            "status": "OPEN"
+        }
+    ],
+    "review_items": [
+        {
+            "worker_id": 1,
+            "review_required_for": [
+                "helmet",
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 3,
+            "review_required_for": [
+                "helmet",
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 5,
+            "review_required_for": [
+                "helmet"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 7,
+            "review_required_for": [
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 8,
+            "review_required_for": [
+                "helmet",
+                "safety_vest",
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 9,
+            "review_required_for": [
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 10,
+            "review_required_for": [
+                "helmet",
+                "safety_vest",
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        },
+        {
+            "worker_id": 11,
+            "review_required_for": [
+                "helmet",
+                "safety_vest",
+                "mask"
+            ],
+            "status": "PENDING REVIEW"
+        }
+    ]
+}

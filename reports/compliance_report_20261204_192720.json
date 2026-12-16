@@ -1,0 +1,80 @@
+{
+    "report_type": "PPE Compliance Assessment",
+    "site_name": "Chennai North",
+    "generated_at": "2026-12-04T19:27:20",
+    "total_workers": 3,
+    "compliant_workers": 1,
+    "non_compliant_workers": 1,
+    "workers_needing_review": 1,
+    "compliance_percentage": 33.33,
+    "rules": {
+        "mask": {
+            "name": "Safety Mask",
+            "required": true
+        },
+        "hardhat": {
+            "name": "Hardhat",
+            "required": true
+        },
+        "safety_vest": {
+            "name": "Safety Vest",
+            "required": true
+        }
+    },
+    "worker_results": [
+        {
+            "worker_id": "W001",
+            "ppe_status": {
+                "mask": true,
+                "hardhat": true,
+                "safety_vest": true
+            },
+            "compliance_status": "Compliant",
+            "risk_level": "Low",
+            "violations": [],
+            "needs_review": []
+        },
+        {
+            "worker_id": "W002",
+            "ppe_status": {
+                "mask": false,
+                "hardhat": true,
+                "safety_vest": true
+            },
+            "compliance_status": "Non-Compliant",
+            "risk_level": "High",
+            "violations": [
+                {
+                    "rule": "mask",
+                    "description": "Missing Safety Mask",
+                    "severity": "High"
+                }
+            ],
+            "needs_review": []
+        },
+        {
+            "worker_id": "W003",
+            "ppe_status": {
+                "mask": true,
+                "hardhat": null,
+                "safety_vest": true
+            },
+            "compliance_status": "Needs Review",
+            "risk_level": "Unverified",
+            "violations": [],
+            "needs_review": [
+                {
+                    "rule": "hardhat",
+                    "description": "Unable to verify Hardhat",
+                    "severity": "Review"
+                }
+            ]
+        }
+    ],
+    "assessment_note": "Prototype assessment based on supplied detection data. Results require human verification and do not constitute legal certification.",
+    "source": "Milestone 2 worker safety analysis",
+    "source_metadata": {
+        "source": "Milestone 2 demonstration",
+        "data_type": "sample worker records"
+    }
+}

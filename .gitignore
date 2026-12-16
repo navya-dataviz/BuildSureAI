@@ -1,0 +1,39 @@
+
+# Python environment
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.toml
+
+# Local datasets and training outputs
+data/raw/
+runs/
+wandb/
+
+# Python test cache
+.pytest_cache/
+.coverage
+
+# Temporary uploads
+temp/
+tmp/

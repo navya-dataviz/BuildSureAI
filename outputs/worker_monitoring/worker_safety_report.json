@@ -1,0 +1,98 @@
+[
+    {
+        "worker_id": 1,
+        "helmet": "Unknown",
+        "safety_vest": "PPE detected",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    },
+    {
+        "worker_id": 2,
+        "helmet": "PPE detected",
+        "safety_vest": "PPE detected",
+        "mask": "Violation detected",
+        "violations": [
+            "Missing Mask"
+        ],
+        "status": "UNSAFE"
+    },
+    {
+        "worker_id": 3,
+        "helmet": "Unknown",
+        "safety_vest": "PPE detected",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    },
+    {
+        "worker_id": 4,
+        "helmet": "PPE detected",
+        "safety_vest": "PPE detected",
+        "mask": "Violation detected",
+        "violations": [
+            "Missing Mask"
+        ],
+        "status": "UNSAFE"
+    },
+    {
+        "worker_id": 5,
+        "helmet": "Unknown",
+        "safety_vest": "PPE detected",
+        "mask": "Violation detected",
+        "violations": [
+            "Missing Mask"
+        ],
+        "status": "UNSAFE"
+    },
+    {
+        "worker_id": 6,
+        "helmet": "PPE detected",
+        "safety_vest": "PPE detected",
+        "mask": "Violation detected",
+        "violations": [
+            "Missing Mask"
+        ],
+        "status": "UNSAFE"
+    },
+    {
+        "worker_id": 7,
+        "helmet": "PPE detected",
+        "safety_vest": "PPE detected",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    },
+    {
+        "worker_id": 8,
+        "helmet": "Unknown",
+        "safety_vest": "Unknown",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    },
+    {
+        "worker_id": 9,
+        "helmet": "PPE detected",
+        "safety_vest": "PPE detected",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    },
+    {
+        "worker_id": 10,
+        "helmet": "Unknown",
+        "safety_vest": "Unknown",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    },
+    {
+        "worker_id": 11,
+        "helmet": "Unknown",
+        "safety_vest": "Unknown",
+        "mask": "Unknown",
+        "violations": [],
+        "status": "NEEDS REVIEW"
+    }
+]

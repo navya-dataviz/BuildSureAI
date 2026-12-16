@@ -1,0 +1,70 @@
+{
+    "report_type": "Regulatory Validation Report",
+    "site_name": "Chennai North",
+    "generated_at": "2026-11-30T19:28:30",
+    "overall_status": "NON-COMPLIANT",
+    "total_rules": 3,
+    "passed_rules": 1,
+    "failed_rules": 1,
+    "rules_needing_review": 1,
+    "rule_results": [
+        {
+            "rule_id": "PPE-001",
+            "rule_name": "Hardhat Protection",
+            "description": "Workers must have verified hardhat protection.",
+            "mandatory": true,
+            "status": "REVIEW",
+            "total_workers": 3,
+            "passed_count": 2,
+            "failed_count": 0,
+            "review_count": 1,
+            "passed_workers": [
+                2,
+                3
+            ],
+            "failed_workers": [],
+            "workers_needing_review": [
+                1
+            ]
+        },
+        {
+            "rule_id": "PPE-002",
+            "rule_name": "Safety Mask",
+            "description": "Workers must have verified mask protection.",
+            "mandatory": true,
+            "status": "FAIL",
+            "total_workers": 3,
+            "passed_count": 1,
+            "failed_count": 2,
+            "review_count": 0,
+            "passed_workers": [
+                1
+            ],
+            "failed_workers": [
+                2,
+                3
+            ],
+            "workers_needing_review": []
+        },
+        {
+            "rule_id": "PPE-003",
+            "rule_name": "Safety Vest",
+            "description": "Workers must have verified safety vest protection.",
+            "mandatory": true,
+            "status": "PASS",
+            "total_workers": 3,
+            "passed_count": 3,
+            "failed_count": 0,
+            "review_count": 0,
+            "passed_workers": [
+                1,
+                2,
+                3
+            ],
+            "failed_workers": [],
+            "workers_needing_review": []
+        }
+    ],
+    "validation_basis": "Configurable project-level PPE safety rules evaluated against supplied worker detection data.",
+    "legal_notice": "This prototype does not certify compliance with Indian laws or regulations. Applicable statutory requirements must be verified by a qualified safety or compliance professional."
+}

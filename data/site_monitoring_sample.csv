@@ -1,0 +1,5 @@
+site_id,site_name,location,workers_present,temperature_c,wind_speed_kmh,dust_level_ug_m3,noise_db,rainfall_mm,last_updated
+SITE-01,Chennai North,Chennai,42,38,28,120,88,0,2026-11-12 12:30
+SITE-02,Warehouse East,Chennai,28,42,52,170,94,14,2026-11-12 12:30
+SITE-03,Residential Tower,Chennai,18,34,25,80,82,2,2026-11-12 12:30
+SITE-04,Bridge Site,Chennai,35,39,35,140,87,8,2026-11-12 12:30

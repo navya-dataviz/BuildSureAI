@@ -1,0 +1,111 @@
+{
+    "report_type": "PPE Compliance Assessment",
+    "site_name": "Chennai North",
+    "generated_at": "2026-11-30T18:37:42",
+    "total_workers": 3,
+    "compliant_workers": 0,
+    "non_compliant_workers": 3,
+    "workers_needing_review": 0,
+    "compliance_percentage": 0.0,
+    "rules": {
+        "mask": {
+            "name": "Safety Mask",
+            "required": true
+        },
+        "hardhat": {
+            "name": "Hardhat",
+            "required": true
+        },
+        "safety_vest": {
+            "name": "Safety Vest",
+            "required": true
+        }
+    },
+    "worker_results": [
+        {
+            "worker_id": 1,
+            "ppe_status": {
+                "mask": false,
+                "hardhat": false,
+                "safety_vest": false
+            },
+            "compliance_status": "Non-Compliant",
+            "risk_level": "High",
+            "violations": [
+                {
+                    "rule": "mask",
+                    "description": "Missing Safety Mask",
+                    "severity": "High"
+                },
+                {
+                    "rule": "hardhat",
+                    "description": "Missing Hardhat",
+                    "severity": "High"
+                },
+                {
+                    "rule": "safety_vest",
+                    "description": "Missing Safety Vest",
+                    "severity": "High"
+                }
+            ],
+            "needs_review": []
+        },
+        {
+            "worker_id": 2,
+            "ppe_status": {
+                "mask": false,
+                "hardhat": false,
+                "safety_vest": false
+            },
+            "compliance_status": "Non-Compliant",
+            "risk_level": "High",
+            "violations": [
+                {
+                    "rule": "mask",
+                    "description": "Missing Safety Mask",
+                    "severity": "High"
+                },
+                {
+                    "rule": "hardhat",
+                    "description": "Missing Hardhat",
+                    "severity": "High"
+                },
+                {
+                    "rule": "safety_vest",
+                    "description": "Missing Safety Vest",
+                    "severity": "High"
+                }
+            ],
+            "needs_review": []
+        },
+        {
+            "worker_id": 3,
+            "ppe_status": {
+                "mask": false,
+                "hardhat": false,
+                "safety_vest": false
+            },
+            "compliance_status": "Non-Compliant",
+            "risk_level": "High",
+            "violations": [
+                {
+                    "rule": "mask",
+                    "description": "Missing Safety Mask",
+                    "severity": "High"
+                },
+                {
+                    "rule": "hardhat",
+                    "description": "Missing Hardhat",
+                    "severity": "High"
+                },
+                {
+                    "rule": "safety_vest",
+                    "description": "Missing Safety Vest",
+                    "severity": "High"
+                }
+            ],
+            "needs_review": []
+        }
+    ],
+    "assessment_note": "Prototype assessment based on supplied detection data. Results require human verification and do not constitute legal certification."
+}

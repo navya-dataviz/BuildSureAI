@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Risk Monitoring Dashboard</title>
+
+<style>
+:root {
+  --bg: #f1f3f6;
+  --navy: #172b4d;
+  --orange: #f28c28;
+  --text: #253247;
+  --muted: #718096;
+  --border: #e5e9f0;
+  --green: #38a169;
+  --yellow: #e8c547;
+  --orange-risk: #ed9638;
+  --red: #df5555;
+  --maroon: #791f35;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  padding: 30px;
+}
+
+.dashboard {
+  max-width: 1500px;
+  margin: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 25px rgba(25, 42, 70, .07);
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title svg {
+  width: 30px;
+  height: 30px;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff5e9;
+  color: #b96815;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  background: #f28c28;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(242,140,40,.5); }
+  70% { box-shadow: 0 0 0 8px rgba(242,140,40,0); }
+  100% { box-shadow: 0 0 0 0 rgba(242,140,40,0); }
+}
+
+/* MAIN GRID */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  gap: 24px;
+}
+
+.left-column,
+.right-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: .3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 5px 16px rgba(25,42,70,.055);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 17px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-title svg {
+  width: 19px;
+  height: 19px;
+  color: #526985;
+}
+
+/* FEATURES */
+
+.features-card {
+  border-left: 4px solid var(--orange);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #526174;
+}
+
+.feature-dot {
+  width: 7px;
+  height: 7px;
+  background: #4388d7;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* HEATMAP */
+
+.heatmap-card {
+  padding: 0;
+  overflow: visible;
+}
+
+.heatmap-heading {
+  background: var(--navy);
+  color: white;
+  padding: 17px 20px;
+  border-radius: 13px 13px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.heatmap-content {
+  padding: 20px;
+}
+
+.heatmap-section {
+  margin-bottom: 28px;
+}
+
+.heatmap-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: .9px;
+  font-weight: 800;
+  color: #526174;
+  margin-bottom: 14px;
+}
+
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 135px;
+  gap: 14px;
+  align-items: start;
+}
+
+.matrix-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.matrix {
+  width: 100%;
+  min-width: 330px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  text-align: center;
+  table-layout: fixed;
+}
+
+.matrix th {
+  font-size: 9px;
+  line-height: 1.3;
+  color: #6c7888;
+  font-weight: 700;
+  padding: 5px 2px;
+  vertical-align: bottom;
+}
+
+.matrix .axis-label {
+  width: 55px;
+  font-size: 9px;
+  text-align: center;
+  color: #6c7888;
+}
+
+.matrix td {
+  position: relative;
+  height: 43px;
+  border-radius: 5px;
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.matrix td:hover {
+  transform: scale(1.12);
+  filter: brightness(1.1);
+  z-index: 3;
+  outline: 2px solid white;
+  box-shadow: 0 2px 9px rgba(0,0,0,.22);
+}
+
+.matrix .row-total,
+.matrix .total-cell {
+  background: #edf1f6;
+  color: #34445c;
+  cursor: default;
+  font-size: 12px;
+}
+
+.matrix .row-total:hover,
+.matrix .total-cell:hover {
+  transform: none;
+  filter: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.matrix tfoot td {
+  background: #e9edf3;
+  color: #34445c;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: default;
+}
+
+.risk-low { background: #45a66e; }
+.risk-low-medium { background: #8fbd64; }
+.risk-medium { background: #dfc64b; color: #263347 !important; }
+.risk-medium-high { background: #e99b3d; }
+.risk-high { background: #df6252; }
+.risk-critical { background: #a83b48; }
+.risk-extreme { background: #741e36; }
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding-top: 3px;
+}
+
+.legend-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: #536174;
+  margin-bottom: 2px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: #667386;
+  line-height: 1.3;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.matrix-note {
+  margin-top: 10px;
+  color: #8a96a5;
+  font-size: 10px;
+}
+
+/* KPI */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.kpi {
+  padding: 17px;
+  border-radius: 12px;
+  min-height: 130px;
+  border: 1px solid transparent;
+  transition: .3s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-3px);
+}
+
+.kpi.orange { background: #fff5e9; border-color: #f9e5cd; }
+.kpi.red { background: #fff0f0; border-color: #f8dede; }
+.kpi.blue { background: #eff6ff; border-color: #dceafa; }
+.kpi.grey { background: #f2f4f7; border-color: #e5e9ef; }
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: #637084;
+  font-weight: 650;
+}
+
+.kpi-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.kpi-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.orange .kpi-icon { background: #ffe4c4; color: #d47c24; }
+.red .kpi-icon { background: #ffdede; color: #dc5555; }
+.blue .kpi-icon { background: #dcecff; color: #4284c9; }
+.grey .kpi-icon { background: #e1e6ed; color: #63758c; }
+
+.kpi-value {
+  font-size: 31px;
+  font-weight: 800;
+  margin-top: 15px;
+  letter-spacing: -1px;
+  color: #27364a;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value small {
+  font-size: 15px;
+  font-weight: 650;
+  color: #7b8798;
+}
+
+/* DISTRIBUTION */
+
+.distribution-item {
+  margin-bottom: 22px;
+}
+
+.distribution-item:last-child {
+  margin-bottom: 4px;
+}
+
+.distribution-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.distribution-value {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 8px;
+  background: #edf0f4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  width: 0;
+  transition: width 1.2s ease;
+}
+
+.distribution-item:nth-child(1) .distribution-value { color: #dc5555; }
+.distribution-item:nth-child(2) .distribution-value { color: #e58b35; }
+.distribution-item:nth-child(3) .distribution-value { color: #4387d1; }
+.distribution-item:nth-child(4) .distribution-value { color: #7d8999; }
+
+/* TOOLTIP */
+
+#tooltip {
+  position: fixed;
+  display: none;
+  z-index: 100;
+  background: #172b4d;
+  color: white;
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.7;
+  pointer-events: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+/* FOOTER */
+
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  color: #94a0af;
+  font-size: 10px;
+  gap: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+  body { padding: 16px; }
+  .main-grid { grid-template-columns: 1fr; }
+  .header h1 { font-size: 19px; }
+}
+
+@media(max-width: 550px) {
+  body { padding: 8px; }
+  .dashboard { padding: 15px; }
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .header h1 { font-size: 17px; }
+  .card { padding: 15px; }
+  .heatmap-card { padding: 0; }
+  .heatmap-content { padding: 13px; }
+  .matrix-layout { grid-template-columns: 1fr; }
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .legend-title { grid-column: 1 / -1; }
+  .feature-grid { grid-template-columns: 1fr 1fr; gap: 12px 7px; }
+  .feature { font-size: 11px; }
+  .kpi { padding: 12px; min-height: 115px; }
+  .kpi-value { font-size: 26px; }
+  .footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-title">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+        <path d="M12 9v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <h1>Week 1-2: Site Risk Monitoring Dashboard</h1>
+    </div>
+
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      Live Monitoring
+    </div>
+  </header>
+
+  <main class="main-grid">
+
+    <!-- LEFT COLUMN -->
+    <section class="left-column">
+
+      <!-- FEATURES -->
+      <div class="card features-card">
+        <h2 class="card-title">Site Risk Features</h2>
+        <div class="feature-grid" id="featureGrid"></div>
+      </div>
+
+      <!-- HEATMAP -->
+      <div class="card heatmap-card">
+        <div class="heatmap-heading">
+          Risk Heat Map – Probability × Impact Matrix
+        </div>
+
+        <div class="heatmap-content">
+
+          <div class="heatmap-section">
+            <div class="section-label">INHERENT RISK HEAT MAP</div>
+            <div class="matrix-layout">
+              <div class="matrix-scroll">
+                <table class="matrix" id="inherentMatrix"></table>
+                <div class="matrix-note">
+                  Risk score = Probability × Impact
+                </div>
+              </div>
+              <div class="legend" id="legend"></div>
+            </div>
+          </div>
+
+          <div class="heatmap-section">
+            <div class="section-label">
+              RESIDUAL RISK HEAT MAP (AFTER MITIGATION)
+            </div>
+            <div class="matrix-scroll">
+              <table class="matrix" id="residualMatrix"></table>
+            </div>
+            <div class="matrix-note">
+              Residual risk represents the remaining risk after mitigation measures.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <section class="right-column">
+
+      <!-- KPI -->
+      <div class="card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
+          </svg>
+          Key Performance Indicators
+        </h2>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+
+      <!-- DISTRIBUTION -->
+      <div class="card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19V5M4 19h17"/>
+            <path d="M7 15h4M7 11h8M7 7h12"/>
+          </svg>
+          Risk Distribution by Type
+        </h2>
+
+        <div id="distribution"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Site Risk Monitoring System | Construction Safety Analytics</span>
+    <span>Dashboard Prototype · Sample Data</span>
+  </footer>
+
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+/* =====================================================
+   EDITABLE DASHBOARD DATA
+   All dashboard numbers and labels are maintained here.
+   Heatmap rows: Probability 5 → 1
+   Heatmap columns: Impact 1 → 5
+   ===================================================== */
+
+const DASHBOARD_DATA = {
+
+  features: [
+    "Construction Site Risk Map",
+    "High-Risk Zone Identification",
+    "Environmental Risk Tracking",
+    "Risk Heatmap",
+    "Hazard Detection Panel",
+    "Equipment Risk Monitoring",
+    "Site Activity Monitoring",
+    "AI Risk Recommendations"
+  ],
+
+  kpis: [
+    {
+      label: "Active Risks",
+      value: 47,
+      suffix: "",
+      type: "orange",
+      icon: "warning"
+    },
+    {
+      label: "High-Risk Zones",
+      value: 8,
+      suffix: "",
+      type: "red",
+      icon: "danger"
+    },
+    {
+      label: "Hazards Detected",
+      value: 23,
+      suffix: "",
+      type: "blue",
+      icon: "search"
+    },
+    {
+      label: "Site Risk Score",
+      value: 72,
+      suffix: "/100",
+      type: "grey",
+      icon: "clipboard"
+    }
+  ],
+
+  riskDistribution: [
+    { label: "Fall Hazards", value: 38, color: "#df5555" },
+    { label: "Equipment Risks", value: 28, color: "#ed9638" },
+    { label: "Electrical Hazards", value: 22, color: "#4387d1" },
+    { label: "Environmental Risks", value: 12, color: "#8592a3" }
+  ],
+
+  probability: [
+    "5 Almost Certain",
+    "4 Likely",
+    "3 Possible",
+    "2 Unlikely",
+    "1 Rare"
+  ],
+
+  impact: [
+    "1 Negligible",
+    "2 Minor",
+    "3 Moderate",
+    "4 Major",
+    "5 Catastrophic"
+  ],
+
+  // Inherent risk counts: rows P5 → P1, columns I1 → I5
+  inherent: [
+    [0, 0, 1, 1, 2],
+    [0, 1, 2, 2, 2],
+    [1, 2, 2, 2, 1],
+    [2, 2, 1, 0, 0],
+    [2, 1, 0, 0, 0]
+  ],
+
+  // Residual risk counts after mitigation
+  residual: [
+    [0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0],
+    [3, 2, 1, 0, 0],
+    [4, 3, 2, 1, 0],
+    [4, 2, 1, 1, 0]
+  ],
+
+  legend: [
+    { label: "Low (1–4)", color: "#45a66e" },
+    { label: "Low-Medium (5–6)", color: "#8fbd64" },
+    { label: "Medium (7–9)", color: "#dfc64b" },
+    { label: "Medium-High (10–12)", color: "#e99b3d" },
+    { label: "High (13–15)", color: "#df6252" },
+    { label: "Critical (17–20)", color: "#a83b48" },
+    { label: "Extreme (21–25)", color: "#741e36" }
+  ]
+
+};
+
+/* =====================================================
+   ICONS
+   ===================================================== */
+
+const ICONS = {
+  warning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+    <path d="M12 9v4M12 17h.01"/>
+  </svg>`,
+
+  danger: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="m9 9 6 6m0-6-6 6"/>
+  </svg>`,
+
+  search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="10.5" cy="10.5" r="6.5"/>
+    <path d="m16 16 5 5"/>
+  </svg>`,
+
+  clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="4" width="14" height="17" rx="2"/>
+    <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>
+  </svg>`
+};
+
+/* =====================================================
+   FEATURES
+   ===================================================== */
+
+function renderFeatures() {
+  const container = document.getElementById("featureGrid");
+
+  DASHBOARD_DATA.features.forEach(feature => {
+    const item = document.createElement("div");
+    item.className = "feature";
+
+    const dot = document.createElement("span");
+    dot.className = "feature-dot";
+
+    const text = document.createElement("span");
+    text.textContent = feature;
+
+    item.append(dot, text);
+    container.appendChild(item);
+  });
+}
+
+/* =====================================================
+   KPI COUNTERS
+   ===================================================== */
+
+function renderKPIs() {
+  const container = document.getElementById("kpiGrid");
+
+  DASHBOARD_DATA.kpis.forEach(kpi => {
+    const tile = document.createElement("div");
+    tile.className = `kpi ${kpi.type}`;
+
+    tile.innerHTML = `
+      <div class="kpi-top">
+        <span class="kpi-label">${kpi.label}</span>
+        <span class="kpi-icon">${ICONS[kpi.icon]}</span>
+      </div>
+      <div class="kpi-value">
+        <span class="counter" data-value="${kpi.value}">0</span><small>${kpi.suffix}</small>
+      </div>
+    `;
+
+    container.appendChild(tile);
+  });
+
+  document.querySelectorAll(".counter").forEach(counter => {
+    const target = Number(counter.dataset.value);
+    const duration = 1200;
+    const start = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      counter.textContent = Math.round(target * eased);
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  });
+}
+
+/* =====================================================
+   RISK DISTRIBUTION
+   ===================================================== */
+
+function renderDistribution() {
+  const container = document.getElementById("distribution");
+
+  DASHBOARD_DATA.riskDistribution.forEach(item => {
+    const element = document.createElement("div");
+    element.className = "distribution-item";
+
+    element.innerHTML = `
+      <div class="distribution-info">
+        <span>${item.label}</span>
+        <span class="distribution-value">${item.value}%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"
+             data-width="${item.value}"
+             style="background:${item.color}">
+        </div>
+      </div>
+    `;
+
+    container.appendChild(element);
+  });
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".progress-fill").forEach(bar => {
+      bar.style.width = bar.dataset.width + "%";
+    });
+  });
+}
+
+/* =====================================================
+   HEATMAP CLASSIFICATION
+   ===================================================== */
+
+function getRiskClass(score) {
+  if (score <= 4) return "risk-low";
+  if (score <= 6) return "risk-low-medium";
+  if (score <= 9) return "risk-medium";
+  if (score <= 12) return "risk-medium-high";
+  if (score <= 15) return "risk-high";
+  if (score <= 20) return "risk-critical";
+  return "risk-extreme";
+}
+
+/* =====================================================
+   HEATMAP GENERATION
+   ===================================================== */
+
+function renderHeatmap(data, targetId, label) {
+
+  if (
+    !Array.isArray(data) ||
+    data.length !== 5 ||
+    data.some(row => !Array.isArray(row) || row.length !== 5) ||
+    data.some(row => row.some(value =>
+      !Number.isInteger(value) || value < 0
+    ))
+  ) {
+    throw new Error(label + " must contain a valid 5x5 matrix of non-negative integer counts.");
+  }
+
+  const table = document.getElementById(targetId);
+  table.innerHTML = "";
+
+  const columnTotals = [0, 0, 0, 0, 0];
+  let grandTotal = 0;
+
+  // Header
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  headerRow.innerHTML = `
+    <th class="axis-label">PROB. ↓</th>
+  `;
+
+  DASHBOARD_DATA.impact.forEach((impact, index) => {
+    const th = document.createElement("th");
+    th.textContent = impact;
+    headerRow.appendChild(th);
+  });
+
+  const totalHeader = document.createElement("th");
+  totalHeader.textContent = "TOTAL";
+  headerRow.appendChild(totalHeader);
+
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  // Body
+  const tbody = document.createElement("tbody");
+
+  data.forEach((row, rowIndex) => {
+    const tr = document.createElement("tr");
+
+    const rowLabel = document.createElement("th");
+    rowLabel.className = "axis-label";
+    rowLabel.textContent = DASHBOARD_DATA.probability[rowIndex];
+    tr.appendChild(rowLabel);
+
+    let rowTotal = 0;
+
+    row.forEach((count, colIndex) => {
+      const probability = 5 - rowIndex;
+      const impact = colIndex + 1;
+      const score = probability * impact;
+
+      rowTotal += count;
+      columnTotals[colIndex] += count;
+      grandTotal += count;
+
+      const td = document.createElement("td");
+      td.className = getRiskClass(score);
+      td.textContent = count;
+
+      td.dataset.probability = probability;
+      td.dataset.impact = impact;
+      td.dataset.score = score;
+      td.dataset.count = count;
+
+      td.addEventListener("mouseenter", showTooltip);
+      td.addEventListener("mousemove", moveTooltip);
+      td.addEventListener("mouseleave", hideTooltip);
+
+      tr.appendChild(td);
+    });
+
+    const totalCell = document.createElement("td");
+    totalCell.className = "row-total";
+    totalCell.textContent = rowTotal;
+    tr.appendChild(totalCell);
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+
+  // Footer totals
+  const tfoot = document.createElement("tfoot");
+  const footerRow = document.createElement("tr");
+
+  const labelCell = document.createElement("td");
+  labelCell.textContent = "TOTAL";
+  footerRow.appendChild(labelCell);
+
+  columnTotals.forEach(total => {
+    const td = document.createElement("td");
+    td.textContent = total;
+    footerRow.appendChild(td);
+  });
+
+  const grandTotalCell = document.createElement("td");
+  grandTotalCell.textContent = grandTotal;
+  footerRow.appendChild(grandTotalCell);
+
+  tfoot.appendChild(footerRow);
+  table.appendChild(tfoot);
+
+  return grandTotal;
+}
+
+/* =====================================================
+   LEGEND
+   ===================================================== */
+
+function renderLegend() {
+  const container = document.getElementById("legend");
+
+  const heading = document.createElement("div");
+  heading.className = "legend-title";
+  heading.textContent = "RISK LEVEL";
+  container.appendChild(heading);
+
+  DASHBOARD_DATA.legend.forEach(item => {
+    const element = document.createElement("div");
+    element.className = "legend-item";
+
+    const swatch = document.createElement("span");
+    swatch.className = "swatch";
+    swatch.style.background = item.color;
+
+    const label = document.createElement("span");
+    label.textContent = item.label;
+
+    element.append(swatch, label);
+    container.appendChild(element);
+  });
+}
+
+/* =====================================================
+   TOOLTIP
+   ===================================================== */
+
+const tooltip = document.getElementById("tooltip");
+
+function showTooltip(event) {
+  const cell = event.currentTarget;
+
+  tooltip.innerHTML = `
+    <strong>Risk Assessment</strong><br>
+    Probability: ${cell.dataset.probability}<br>
+    Impact: ${cell.dataset.impact}<br>
+    Risk Score: ${cell.dataset.score}<br>
+    Risk Count: ${cell.dataset.count}
+  `;
+
+  tooltip.style.display = "block";
+  moveTooltip(event);
+}
+
+function moveTooltip(event) {
+  const gap = 14;
+  const rect = tooltip.getBoundingClientRect();
+
+  let x = event.clientX + gap;
+  let y = event.clientY + gap;
+
+  if (x + rect.width > window.innerWidth - 10) {
+    x = event.clientX - rect.width - gap;
+  }
+
+  if (y + rect.height > window.innerHeight - 10) {
+    y = event.clientY - rect.height - gap;
+  }
+
+  tooltip.style.left = x + "px";
+  tooltip.style.top = y + "px";
+}
+
+function hideTooltip() {
+  tooltip.style.display = "none";
+}
+
+/* =====================================================
+   INITIALIZE DASHBOARD
+   ===================================================== */
+
+renderFeatures();
+renderKPIs();
+renderDistribution();
+renderLegend();
+
+const inherentTotal = renderHeatmap(
+  DASHBOARD_DATA.inherent,
+  "inherentMatrix",
+  "Inherent Risk"
+);
+
+const residualTotal = renderHeatmap(
+  DASHBOARD_DATA.residual,
+  "residualMatrix",
+  "Residual Risk"
+);
+
+// Validate totals so sample data errors are visible.
+if (inherentTotal !== 25 || residualTotal !== 25) {
+  console.warn(
+    "Heatmap totals should each equal 25.",
+    { inherentTotal, residualTotal }
+  );
+}
+
+</script>
+</body>
+</html>

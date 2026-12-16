@@ -1,0 +1,32 @@
+{
+    "report_title": "BuildSure AI - Construction Risk Report",
+    "generated_at": "2026-12-04T19:19:48.415390",
+    "report_id": "BSR_20261204_191948",
+    "executive_summary": {
+        "site_name": "Chennai North",
+        "overall_risk_score": 52.58,
+        "risk_category": "High",
+        "management_priority": "Urgent corrective action is recommended.",
+        "summary": "Chennai North has an overall construction risk score of 52.58/100 and is classified as High risk."
+    },
+    "assessment_details": {
+        "site_name": "Chennai North",
+        "overall_risk_score": 52.58,
+        "risk_category": "High",
+        "component_scores": {
+            "safety": 60,
+            "site": 45,
+            "compliance": 66.67,
+            "insurance": 33.33
+        },
+        "recommendations": [
+            "Prioritize PPE compliance",
+            "Review regulatory requirements"
+        ],
+        "assessment_status": "Complete"
+    },
+    "recommendations": [
+        "Prioritize PPE compliance",
+        "Review regulatory requirements"
+    ]
+}

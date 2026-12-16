@@ -1,0 +1,188 @@
+{
+    "platform": "BuildSure AI",
+    "module": "Milestone 3 - Compliance & Insurance Intelligence",
+    "site_name": "Chennai North",
+    "generated_at": "2026-11-30T18:43:28",
+    "compliance_assessment": {
+        "report_type": "PPE Compliance Assessment",
+        "site_name": "Chennai North",
+        "generated_at": "2026-11-30T18:42:38",
+        "total_workers": 3,
+        "compliant_workers": 1,
+        "non_compliant_workers": 1,
+        "workers_needing_review": 1,
+        "compliance_percentage": 33.33,
+        "rules": {
+            "mask": {
+                "name": "Safety Mask",
+                "required": true
+            },
+            "hardhat": {
+                "name": "Hardhat",
+                "required": true
+            },
+            "safety_vest": {
+                "name": "Safety Vest",
+                "required": true
+            }
+        },
+        "worker_results": [
+            {
+                "worker_id": 1,
+                "ppe_status": {
+                    "mask": true,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Compliant",
+                "risk_level": "Low",
+                "violations": [],
+                "needs_review": []
+            },
+            {
+                "worker_id": 2,
+                "ppe_status": {
+                    "mask": false,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Non-Compliant",
+                "risk_level": "High",
+                "violations": [
+                    {
+                        "rule": "mask",
+                        "description": "Missing Safety Mask",
+                        "severity": "High"
+                    }
+                ],
+                "needs_review": []
+            },
+            {
+                "worker_id": 3,
+                "ppe_status": {
+                    "mask": true,
+                    "hardhat": true,
+                    "safety_vest": null
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "safety_vest",
+                        "description": "Unable to verify Safety Vest",
+                        "severity": "Review"
+                    }
+                ]
+            }
+        ],
+        "assessment_note": "Prototype assessment based on supplied detection data. Results require human verification and do not constitute legal certification."
+    },
+    "regulatory_validation": {
+        "report_type": "Regulatory Validation Report",
+        "site_name": "Chennai North",
+        "generated_at": "2026-11-30T18:43:28",
+        "overall_status": "NON-COMPLIANT",
+        "total_rules": 3,
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "rules_needing_review": 1,
+        "rule_results": [
+            {
+                "rule_id": "PPE-001",
+                "rule_name": "Hardhat Protection",
+                "description": "Workers must have verified hardhat protection.",
+                "mandatory": true,
+                "status": "PASS",
+                "total_workers": 3,
+                "passed_count": 3,
+                "failed_count": 0,
+                "review_count": 0,
+                "passed_workers": [
+                    1,
+                    2,
+                    3
+                ],
+                "failed_workers": [],
+                "workers_needing_review": []
+            },
+            {
+                "rule_id": "PPE-002",
+                "rule_name": "Safety Mask",
+                "description": "Workers must have verified mask protection.",
+                "mandatory": true,
+                "status": "FAIL",
+                "total_workers": 3,
+                "passed_count": 2,
+                "failed_count": 1,
+                "review_count": 0,
+                "passed_workers": [
+                    1,
+                    3
+                ],
+                "failed_workers": [
+                    2
+                ],
+                "workers_needing_review": []
+            },
+            {
+                "rule_id": "PPE-003",
+                "rule_name": "Safety Vest",
+                "description": "Workers must have verified safety vest protection.",
+                "mandatory": true,
+                "status": "REVIEW",
+                "total_workers": 3,
+                "passed_count": 2,
+                "failed_count": 0,
+                "review_count": 1,
+                "passed_workers": [
+                    1,
+                    2
+                ],
+                "failed_workers": [],
+                "workers_needing_review": [
+                    3
+                ]
+            }
+        ],
+        "validation_basis": "Configurable project-level PPE safety rules evaluated against supplied worker detection data.",
+        "legal_notice": "This prototype does not certify compliance with Indian laws or regulations. Applicable statutory requirements must be verified by a qualified safety or compliance professional."
+    },
+    "insurance_assessment": {
+        "report_type": "Construction Insurance Risk Assessment",
+        "site_name": "Chennai North",
+        "generated_at": "2026-11-30T18:43:28",
+        "insurance_risk_score": 33.33,
+        "insurance_risk_category": "Moderate",
+        "total_workers_assessed": 3,
+        "compliant_workers": 1,
+        "non_compliant_workers": 1,
+        "workers_needing_review": 1,
+        "site_risk_score": null,
+        "risk_factors": [
+            {
+                "factor": "PPE Non-Compliance",
+                "affected_workers": 1,
+                "severity": "High"
+            },
+            {
+                "factor": "Unverified PPE Status",
+                "affected_workers": 1,
+                "severity": "Review"
+            }
+        ],
+        "recommended_actions": [
+            "Provide mandatory PPE training and verify hardhat, mask and safety vest usage.",
+            "Conduct manual safety inspections for workers whose PPE status could not be verified."
+        ],
+        "assessment_basis": "PPE compliance indicators and optional site risk score. Available indicators are proportionally weighted when data is missing.",
+        "assessment_note": "Indicative prototype assessment only. This is not an insurance policy decision, premium quote or professional underwriting assessment."
+    },
+    "overall_summary": {
+        "compliance_status": "NON-COMPLIANT",
+        "regulatory_status": "NON-COMPLIANT",
+        "insurance_risk_score": 33.33,
+        "insurance_risk_category": "Moderate"
+    },
+    "assessment_notice": "Prototype decision-support output. Not a statutory compliance certificate or professional insurance underwriting decision."
+}

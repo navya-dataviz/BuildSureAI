@@ -1,0 +1,429 @@
+{
+    "platform": "BuildSure AI",
+    "module": "Milestone 3 - Compliance & Insurance Intelligence",
+    "site_name": "Chennai North",
+    "generated_at": "2026-11-30T19:19:06",
+    "source": "Milestone 2 worker safety analysis",
+    "source_metadata": {
+        "image_name": "2_jpg.rf.9ea7125de2c58de7327b2b061398d7f4.jpg",
+        "site_name": "Chennai North",
+        "worker_count": 11,
+        "source_module": "Milestone 2 - Worker Safety Analysis"
+    },
+    "compliance_assessment": {
+        "report_type": "PPE Compliance Assessment",
+        "site_name": "Chennai North",
+        "generated_at": "2026-11-30T19:19:06",
+        "total_workers": 11,
+        "compliant_workers": 0,
+        "non_compliant_workers": 4,
+        "workers_needing_review": 7,
+        "compliance_percentage": 0.0,
+        "rules": {
+            "mask": {
+                "name": "Safety Mask",
+                "required": true
+            },
+            "hardhat": {
+                "name": "Hardhat",
+                "required": true
+            },
+            "safety_vest": {
+                "name": "Safety Vest",
+                "required": true
+            }
+        },
+        "worker_results": [
+            {
+                "worker_id": 1,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": null,
+                    "safety_vest": true
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "hardhat",
+                        "description": "Unable to verify Hardhat",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 2,
+                "ppe_status": {
+                    "mask": false,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Non-Compliant",
+                "risk_level": "High",
+                "violations": [
+                    {
+                        "rule": "mask",
+                        "description": "Missing Safety Mask",
+                        "severity": "High"
+                    }
+                ],
+                "needs_review": []
+            },
+            {
+                "worker_id": 3,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": null,
+                    "safety_vest": true
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "hardhat",
+                        "description": "Unable to verify Hardhat",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 4,
+                "ppe_status": {
+                    "mask": false,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Non-Compliant",
+                "risk_level": "High",
+                "violations": [
+                    {
+                        "rule": "mask",
+                        "description": "Missing Safety Mask",
+                        "severity": "High"
+                    }
+                ],
+                "needs_review": []
+            },
+            {
+                "worker_id": 5,
+                "ppe_status": {
+                    "mask": false,
+                    "hardhat": null,
+                    "safety_vest": true
+                },
+                "compliance_status": "Non-Compliant",
+                "risk_level": "High",
+                "violations": [
+                    {
+                        "rule": "mask",
+                        "description": "Missing Safety Mask",
+                        "severity": "High"
+                    }
+                ],
+                "needs_review": [
+                    {
+                        "rule": "hardhat",
+                        "description": "Unable to verify Hardhat",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 6,
+                "ppe_status": {
+                    "mask": false,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Non-Compliant",
+                "risk_level": "High",
+                "violations": [
+                    {
+                        "rule": "mask",
+                        "description": "Missing Safety Mask",
+                        "severity": "High"
+                    }
+                ],
+                "needs_review": []
+            },
+            {
+                "worker_id": 7,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 8,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": null,
+                    "safety_vest": null
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "hardhat",
+                        "description": "Unable to verify Hardhat",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "safety_vest",
+                        "description": "Unable to verify Safety Vest",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 9,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": true,
+                    "safety_vest": true
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 10,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": null,
+                    "safety_vest": null
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "hardhat",
+                        "description": "Unable to verify Hardhat",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "safety_vest",
+                        "description": "Unable to verify Safety Vest",
+                        "severity": "Review"
+                    }
+                ]
+            },
+            {
+                "worker_id": 11,
+                "ppe_status": {
+                    "mask": null,
+                    "hardhat": null,
+                    "safety_vest": null
+                },
+                "compliance_status": "Needs Review",
+                "risk_level": "Unverified",
+                "violations": [],
+                "needs_review": [
+                    {
+                        "rule": "mask",
+                        "description": "Unable to verify Safety Mask",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "hardhat",
+                        "description": "Unable to verify Hardhat",
+                        "severity": "Review"
+                    },
+                    {
+                        "rule": "safety_vest",
+                        "description": "Unable to verify Safety Vest",
+                        "severity": "Review"
+                    }
+                ]
+            }
+        ],
+        "assessment_note": "Prototype assessment based on supplied detection data. Results require human verification and do not constitute legal certification.",
+        "source": "Milestone 2 worker safety analysis",
+        "source_metadata": {
+            "image_name": "2_jpg.rf.9ea7125de2c58de7327b2b061398d7f4.jpg",
+            "site_name": "Chennai North",
+            "worker_count": 11,
+            "source_module": "Milestone 2 - Worker Safety Analysis"
+        }
+    },
+    "regulatory_validation": {
+        "report_type": "Regulatory Validation Report",
+        "site_name": "Chennai North",
+        "generated_at": "2026-11-30T19:19:06",
+        "overall_status": "NON-COMPLIANT",
+        "total_rules": 3,
+        "passed_rules": 0,
+        "failed_rules": 1,
+        "rules_needing_review": 2,
+        "rule_results": [
+            {
+                "rule_id": "PPE-001",
+                "rule_name": "Hardhat Protection",
+                "description": "Workers must have verified hardhat protection.",
+                "mandatory": true,
+                "status": "REVIEW",
+                "total_workers": 11,
+                "passed_count": 5,
+                "failed_count": 0,
+                "review_count": 6,
+                "passed_workers": [
+                    2,
+                    4,
+                    6,
+                    7,
+                    9
+                ],
+                "failed_workers": [],
+                "workers_needing_review": [
+                    1,
+                    3,
+                    5,
+                    8,
+                    10,
+                    11
+                ]
+            },
+            {
+                "rule_id": "PPE-002",
+                "rule_name": "Safety Mask",
+                "description": "Workers must have verified mask protection.",
+                "mandatory": true,
+                "status": "FAIL",
+                "total_workers": 11,
+                "passed_count": 0,
+                "failed_count": 4,
+                "review_count": 7,
+                "passed_workers": [],
+                "failed_workers": [
+                    2,
+                    4,
+                    5,
+                    6
+                ],
+                "workers_needing_review": [
+                    1,
+                    3,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            {
+                "rule_id": "PPE-003",
+                "rule_name": "Safety Vest",
+                "description": "Workers must have verified safety vest protection.",
+                "mandatory": true,
+                "status": "REVIEW",
+                "total_workers": 11,
+                "passed_count": 8,
+                "failed_count": 0,
+                "review_count": 3,
+                "passed_workers": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    9
+                ],
+                "failed_workers": [],
+                "workers_needing_review": [
+                    8,
+                    10,
+                    11
+                ]
+            }
+        ],
+        "validation_basis": "Configurable project-level PPE safety rules evaluated against supplied worker detection data.",
+        "legal_notice": "This prototype does not certify compliance with Indian laws or regulations. Applicable statutory requirements must be verified by a qualified safety or compliance professional."
+    },
+    "insurance_assessment": {
+        "report_type": "Construction Insurance Risk Assessment",
+        "site_name": "Chennai North",
+        "generated_at": "2026-11-30T19:19:06",
+        "insurance_risk_score": 44.15,
+        "insurance_risk_category": "High",
+        "total_workers_assessed": 11,
+        "compliant_workers": 0,
+        "non_compliant_workers": 4,
+        "workers_needing_review": 7,
+        "site_risk_score": 48,
+        "risk_factors": [
+            {
+                "factor": "PPE Non-Compliance",
+                "affected_workers": 4,
+                "severity": "High"
+            },
+            {
+                "factor": "Unverified PPE Status",
+                "affected_workers": 7,
+                "severity": "Review"
+            },
+            {
+                "factor": "Elevated Site Risk Score",
+                "score": 48,
+                "severity": "High"
+            }
+        ],
+        "recommended_actions": [
+            "Provide mandatory PPE training and verify hardhat, mask and safety vest usage.",
+            "Conduct manual safety inspections for workers whose PPE status could not be verified.",
+            "Review site hazards and strengthen preventive safety controls."
+        ],
+        "assessment_basis": "PPE compliance indicators and optional site risk score. Available indicators are proportionally weighted when data is missing.",
+        "assessment_note": "Indicative prototype assessment only. This is not an insurance policy decision, premium quote or professional underwriting assessment."
+    },
+    "overall_summary": {
+        "compliance_status": "NON-COMPLIANT",
+        "regulatory_status": "NON-COMPLIANT",
+        "insurance_risk_score": 44.15,
+        "insurance_risk_category": "High"
+    },
+    "assessment_notice": "Prototype decision-support output. Not a statutory compliance certificate or professional insurance underwriting decision."
+}
