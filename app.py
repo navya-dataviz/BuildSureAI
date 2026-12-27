@@ -1,4 +1,3 @@
-
 import json
 import tempfile
 from pathlib import Path
@@ -31,10 +30,8 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).resolve().parent
 
-MODEL_PATH = (
-    BASE_DIR / "runs" / "site_risk" /
-    "yolov8n_full_training" / "weights" / "best.pt"
-)
+# MODIFIED: Deployment-ready model location
+MODEL_PATH = BASE_DIR / "models" / "safety_detection_best.pt"
 
 DATA_PATH = BASE_DIR / "data" / "site_monitoring_sample.csv"
 
@@ -81,7 +78,6 @@ SEVERITY_COLORS = {
 
 # =========================================================
 # 2. REPORT FALLBACK DATA
-# Used only when report files do not exist.
 # =========================================================
 SAMPLE_WORKERS = [
     {"worker_id": 1, "helmet": "PPE detected", "safety_vest": "PPE detected",
@@ -1002,7 +998,6 @@ with overview_tab:
     )
 
 
-
 # =========================================================
 # 9. IMAGE HAZARD DETECTION + MILESTONES 1, 2 AND 3
 # =========================================================
@@ -1042,9 +1037,7 @@ with image_tab:
                 with st.spinner(
                     "Running Milestones 1, 2 and 3. Please wait..."
                 ):
-                    # -------------------------------------------------
                     # STEP 1: LOAD YOLO MODEL AND RUN INFERENCE ONCE
-                    # -------------------------------------------------
                     model = load_model(str(MODEL_PATH))
 
                     prediction = model.predict(
@@ -1073,9 +1066,7 @@ with image_tab:
                                 "Confidence": round(confidence, 3)
                             })
 
-                    # -------------------------------------------------
                     # STEP 2: MILESTONE 1 - SITE RISK AGENT
-                    # -------------------------------------------------
                     assessment = agent.assess(
                         selected_row.to_dict(),
                         dict(counts)
@@ -1090,9 +1081,7 @@ with image_tab:
                         "site_name": selected_site_name
                     }
 
-                    # -------------------------------------------------
                     # STEP 3: SAVE TEMPORARY IMAGE
-                    # -------------------------------------------------
                     suffix = Path(uploaded_file.name).suffix or ".jpg"
 
                     with tempfile.NamedTemporaryFile(
@@ -1102,9 +1091,7 @@ with image_tab:
                         temp_file.write(uploaded_file.getvalue())
                         temp_image_path = Path(temp_file.name)
 
-                    # -------------------------------------------------
                     # STEP 4: MILESTONE 2 - WORKER PPE MONITORING
-                    # -------------------------------------------------
                     new_workers = monitor_workers(
                         temp_image_path,
                         prediction=prediction,
@@ -1116,7 +1103,6 @@ with image_tab:
                             "Worker monitoring did not return a valid list."
                         )
 
-                    # Save the actual worker report.
                     with WORKER_REPORT_PATH.open(
                         "w", encoding="utf-8"
                     ) as file:
@@ -1127,9 +1113,7 @@ with image_tab:
                             ensure_ascii=False
                         )
 
-                    # -------------------------------------------------
                     # STEP 5: MILESTONE 2 - SAFETY ALERTS
-                    # -------------------------------------------------
                     new_alert_report = generate_safety_alerts(new_workers)
 
                     if not isinstance(new_alert_report, dict):
@@ -1147,10 +1131,7 @@ with image_tab:
                             ensure_ascii=False
                         )
 
-                    # -------------------------------------------------
-                    # STEP 6: MILESTONE 3 - COMPLIANCE, REGULATORY
-                    # VALIDATION AND INSURANCE ASSESSMENT
-                    # -------------------------------------------------
+                    # STEP 6: MILESTONE 3 - COMPLIANCE AND INSURANCE
                     milestone3_result = None
                     milestone3_error = None
 
@@ -1186,9 +1167,7 @@ with image_tab:
                             milestone3_error
                         )
 
-                    # -------------------------------------------------
-                    # STEP 7: SAVE LATEST RESULTS IN SESSION STATE
-                    # -------------------------------------------------
+                    # STEP 7: SAVE LATEST RESULTS
                     st.session_state["worker_safety_report"] = new_workers
                     st.session_state["safety_alert_report"] = new_alert_report
 
@@ -1208,9 +1187,7 @@ with image_tab:
                         )
                     }
 
-                # -------------------------------------------------
                 # STEP 8: DISPLAY RESULTS
-                # -------------------------------------------------
                 st.success(
                     "Milestone 1 and Milestone 2 completed successfully."
                 )
@@ -1242,7 +1219,6 @@ with image_tab:
                         milestone3_error or "Unknown Milestone 3 error"
                     )
 
-                # Refresh dashboard data and show the newest report.
                 st.rerun()
 
             except Exception as exc:
@@ -1261,9 +1237,7 @@ with image_tab:
                     except OSError:
                         pass
 
-        # -------------------------------------------------
         # DISPLAY LATEST IMAGE ANALYSIS
-        # -------------------------------------------------
         result = st.session_state.get("last_site_analysis")
 
         if (
@@ -1363,6 +1337,7 @@ with image_tab:
                 "PPE item with a specific worker. Human verification "
                 "is required."
             )
+
 
 # =========================================================
 # 10. SITE RISK AGENT — MILESTONE 1
@@ -2066,6 +2041,7 @@ with compliance_tab:
         line_color=LINE,
     )
 
+
 # =========================================================
 # 15. EXECUTIVE DASHBOARD — MILESTONE 4
 # =========================================================
@@ -2077,6 +2053,8 @@ with executive_tab:
         text_color=TEXT,
         line_color=LINE,
     )
+
+
 # =========================================================
 # 16. FOOTER
 # =========================================================
